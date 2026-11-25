@@ -1,1 +1,573 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PetrsPlays Official — Home</title>
+  <meta property="og:title" content="PetrsPlays Official" />
+  <meta property="og:description" content="Oficiální rozcestník kanálu PetrsPlays Official – streamy, videa, chill a projekty." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #131722;
+      --surface-hover: #1a2030;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-glow: rgba(59, 130, 246, 0.25);
+      --sidebar-w: 260px;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      background: rgba(11, 13, 18, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.2px;
+    }
+
+    .menu-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lang-select {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* Sidebar */
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(3px);
+      z-index: 45;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .sidebar-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    aside.sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: #0f131c;
+      border-right: 1px solid var(--border);
+      z-index: 50;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(-100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    aside.sidebar.open {
+      transform: translateX(0);
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 10px;
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .nav-link:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .nav-link.active {
+      background: var(--accent-glow);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+
+    /* Main Content */
+    main {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 18px 48px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .hero {
+      background: linear-gradient(145deg, #141927, #0e121b);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--accent-glow);
+      color: #60a5fa;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: 1.75rem;
+      margin-bottom: 8px;
+      letter-spacing: -0.3px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 720px) {
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .menu-btn {
+        display: none;
+      }
+      aside.sidebar {
+        transform: translateX(0);
+      }
+      header, main, footer {
+        margin-left: var(--sidebar-w);
+      }
+      .close-btn {
+        display: none;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .info-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+
+    .info-label {
+      color: var(--muted);
+    }
+
+    .info-value {
+      font-weight: 600;
+      color: var(--text);
+      user-select: all;
+    }
+
+    /* Quick Hub Links */
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .hub-item {
+      display: block;
+      text-align: center;
+      padding: 12px 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .hub-item:hover {
+      background: var(--surface-hover);
+      border-color: rgba(59, 130, 246, 0.45);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile Sidebar Overlay -->
+  <div class="sidebar-overlay" id="overlay"></div>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <span>PetrsPlays Official</span>
+      <button class="close-btn" id="closeSidebar" aria-label="Zavřít menu">&times;</button>
+    </div>
+    <ul class="nav-list">
+      <li><a class="nav-link active" href="https://petrsplays-official.github.io/Home/" data-i18n="nav_home">Home</a></li>
+      <li><a class="nav-link" href="https://petrsplays-official.github.io/Projekty/" data-i18n="nav_projects">Projekty</a></li>
+      <li><a class="nav-link" href="https://petrsplays-official.github.io/Team/" data-i18n="nav_team">Team</a></li>
+      <li><a class="nav-link" href="https://petrsplays-official.github.io/work_with_us/" data-i18n="nav_work">Spolupráce</a></li>
+      <li><a class="nav-link" href="https://petrsplays-official.github.io/Blogs/" data-i18n="nav_blogs">Blog</a></li>
+      <li><a class="nav-link" href="https://petrsplays-official.github.io/sponsors/" data-i18n="nav_sponsors">Sponzoři</a></li>
+      <li><a class="nav-link" href="https://petrsplays-official.github.io/your_ads/" data-i18n="nav_ads">Vaše reklamy</a></li>
+    </ul>
+  </aside>
+
+  <!-- Header -->
+  <header>
+    <div class="brand">
+      <button class="menu-btn" id="openSidebar" aria-label="Otevřít menu">&#9776;</button>
+      <span>PetrsPlays Official</span>
+    </div>
+
+    <select class="lang-select" id="langSelect" aria-label="Language">
+      <option value="cs">CS</option>
+      <option value="sk">SK</option>
+      <option value="en-GB">EN-GB</option>
+      <option value="en-US">EN-US</option>
+      <option value="uk">UA</option>
+    </select>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <section class="hero">
+      <span class="badge" data-i18n="hero_badge">Oficiální web</span>
+      <h1 data-i18n="hero_title">Vítej na webu PetrsPlays Official</h1>
+      <p data-i18n="hero_sub">Hlavní rozcestník pro všechny sekce, projekty, novinky a informace o tvorbě.</p>
+    </section>
+
+    <div class="grid">
+      <!-- O kanále -->
+      <section class="card">
+        <h2 data-i18n="about_channel_title">O kanále</h2>
+        <p data-i18n="about_channel_text">
+          Kanál PetrsPlays Official je zaměřený na živé streamy, herní i komunitní videa a pohodový chill. Najdeš tu pravidelný obsah, novinky z projektů a prostor pro komunitu.
+        </p>
+      </section>
+
+      <!-- O tvůrci -->
+      <section class="card">
+        <h2 data-i18n="about_creator_title">O tvůrci</h2>
+        <ul class="info-list">
+          <li class="info-item">
+            <span class="info-label" data-i18n="creator_age_label">Věk</span>
+            <span class="info-value">13 let</span>
+          </li>
+          <li class="info-item">
+            <span class="info-label" data-i18n="creator_discord_label">Discord Nick</span>
+            <span class="info-value">@sotouszopavy</span>
+          </li>
+          <li class="info-item">
+            <span class="info-label" data-i18n="creator_roblox_label"Roblox Nick</span>
+            <span class="info-value">>@Smatlina52 ( mobil a PC ) Smatlina3 ( PlayStation4 )</span>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- Rychlý rozcestník -->
+    <section class="card">
+      <h2 data-i18n="hub_title">Rychlý rozcestník</h2>
+      <p data-i18n="hub_desc">Vyber si sekci, kterou chceš navštívit:</p>
+      <div class="hub-grid">
+        <a class="hub-item" href="https://petrsplays-official.github.io/Projekty/" data-i18n="nav_projects">Projekty</a>
+        <a class="hub-item" href="https://petrsplays-official.github.io/Team/" data-i18n="nav_team">Team</a>
+        <a class="hub-item" href="https://petrsplays-official.github.io/work_with_us/" data-i18n="nav_work">Spolupráce</a>
+        <a class="hub-item" href="https://petrsplays-official.github.io/Blogs/" data-i18n="nav_blogs">Blog</a>
+        <a class="hub-item" href="https://petrsplays-official.github.io/sponsors/" data-i18n="nav_sponsors">Sponzoři</a>
+        <a class="hub-item" href="https://petrsplays-official.github.io/your_ads/" data-i18n="nav_ads">Vaše reklamy</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer / Copyright -->
+  <footer>
+    <p data-i18n="copyright">&copy; 2026 PetrsPlays Official. Všechna práva vyhrazena.</p>
+  </footer>
+
+  <script>
+    // Sidebar ovládání
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    const openBtn = document.getElementById('openSidebar');
+    const closeBtn = document.getElementById('closeSidebar');
+
+    function openSidebar() {
+      sidebar.classList.add('open');
+      overlay.classList.add('open');
+    }
+
+    function closeSidebar() {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('open');
+    }
+
+    openBtn.addEventListener('click', openSidebar);
+    closeBtn.addEventListener('click', closeSidebar);
+    overlay.addEventListener('click', closeSidebar);
+
+    // Překlady (CS, SK, EN-GB, EN-US, UA)
+    const translations = {
+      "cs": {
+        nav_home: "Home",
+        nav_projects: "Projekty",
+        nav_team: "Team",
+        nav_work: "Spolupráce",
+        nav_blogs: "Blog",
+        nav_sponsors: "Sponzoři",
+        nav_ads: "Vaše reklamy",
+        hero_badge: "Oficiální web",
+        hero_title: "Vítej na webu PetrsPlays Official",
+        hero_sub: "Hlavní rozcestník pro všechny sekce, projekty, novinky a informace o tvorbě.",
+        about_channel_title: "O kanále",
+        about_channel_text: "Kanál PetrsPlays Official je zaměřený na živé streamy, herní i komunitní videa a pohodový chill. Najdeš tu pravidelný obsah, novinky z projektů a prostor pro komunitu.",
+        about_creator_title: "O tvůrci",
+        creator_age_label: "Věk",
+        creator_discord_label: "Discord nick",
+        creator_roblox_label: "Roblox nick",
+        hub_title: "Rychlý rozcestník",
+        hub_desc: "Vyber si sekci, kterou chceš navštívit:",
+        copyright: "© 2026 PetrsPlays Official. Všechna práva vyhrazena."
+      },
+      "sk": {
+        nav_home: "Domov",
+        nav_projects: "Projekty",
+        nav_team: "Tím",
+        nav_work: "Spolupráca",
+        nav_blogs: "Blog",
+        nav_sponsors: "Sponzori",
+        nav_ads: "Vaše reklamy",
+        hero_badge: "Oficiálny web",
+        hero_title: "Vitaj na webe PetrsPlays Official",
+        hero_sub: "Hlavný rázcestník pre všetky sekcie, projekty, novinky a informácie o tvorbe.",
+        about_channel_title: "O kanáli",
+        about_channel_text: "Kanál PetrsPlays Official je zameraný na živé streamy, herné aj komunitné videá a pohodový chill. Nájdeš tu pravidelný obsah, novinky z projektov a priestor pre komunitu.",
+        about_creator_title: "O tvorcovi",
+        creator_age_label: "Vek",
+        creator_discord_label: "Discord nick",
+        creator_roblox_label: "Roblox nick",
+        hub_title: "Rýchly rázcestník",
+        hub_desc: "Vyber si sekciu, ktorú chceš navštíviť:",
+        copyright: "© 2026 PetrsPlays Official. Všetky práva vyhradené."
+      },
+      "en-GB": {
+        nav_home: "Home",
+        nav_projects: "Projects",
+        nav_team: "Team",
+        nav_work: "Work With Us",
+        nav_blogs: "Blog",
+        nav_sponsors: "Sponsors",
+        nav_ads: "Your Ads",
+        hero_badge: "Official Website",
+        hero_title: "Welcome to PetrsPlays Official",
+        hero_sub: "The central hub for all sections, projects, updates, and creator info.",
+        about_channel_title: "About the Channel",
+        about_channel_text: "The PetrsPlays Official channel is dedicated to live streams, gaming and community videos, and laid-back chill sessions. Expect regular content, project news, and a welcoming community space.",
+        about_creator_title: "About the Creator",
+        creator_age_label: "Age",
+        creator_discord_label: "Discord username",
+        creator_roblox_label: "Roblox username",
+        hub_title: "Quick Navigation",
+        hub_desc: "Choose a section you would like to visit:",
+        copyright: "© 2026 PetrsPlays Official. All rights reserved."
+      },
+      "en-US": {
+        nav_home: "Home",
+        nav_projects: "Projects",
+        nav_team: "Team",
+        nav_work: "Work With Us",
+        nav_blogs: "Blog",
+        nav_sponsors: "Sponsors",
+        nav_ads: "Your Ads",
+        hero_badge: "Official Site",
+        hero_title: "Welcome to PetrsPlays Official",
+        hero_sub: "The main hub for all sections, projects, news, and creator details.",
+        about_channel_title: "About the Channel",
+        about_channel_text: "The PetrsPlays Official channel is all about livestreams, gaming and community videos, and chill vibes. You'll find regular uploads, project updates, and a space to hang out with the community.",
+        about_creator_title: "About the Creator",
+        creator_age_label: "Age",
+        creator_discord_label: "Discord handle",
+        creator_roblox_label: "Roblox username",
+        hub_title: "Quick Hub",
+        hub_desc: "Pick a section you want to check out:",
+        copyright: "© 2026 PetrsPlays Official. All rights reserved."
+      },
+      "uk": {
+        nav_home: "Головна",
+        nav_projects: "Проєкти",
+        nav_team: "Команда",
+        nav_work: "Співпраця",
+        nav_blogs: "Блог",
+        nav_sponsors: "Спонсори",
+        nav_ads: "Ваша реклама",
+        hero_badge: "Офіційний сайт",
+        hero_title: "Ласкаво просимо на PetrsPlays Official",
+        hero_sub: "Головний навігатор по всіх розділах, проєктах, новинах та інформації про автора.",
+        about_channel_title: "Про канал",
+        about_channel_text: "Канал PetrsPlays Official присвячений прямим трансляціям, ігровим та ком'юніті-відео, а також приємному чілу. Тут ти знайдеш регулярний контент, новини проєктів та простір для спільноти.",
+        about_creator_title: "Про автора",
+        creator_age_label: "Вік",
+        creator_discord_label: "Нік у Discord",
+        creator_roblox_label: "Нік у Roblox",
+        hub_title: "Швидкий перехід",
+        hub_desc: "Обери розділ, який хочеш відвідати:",
+        copyright: "© 2026 PetrsPlays Official. Усі права захищено."
+      }
+    };
+
+    const langSelect = document.getElementById('langSelect');
+
+    function applyLanguage(lang) {
+      const dict = translations[lang] || translations["cs"];
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.textContent = dict[key];
+        }
+      });
+      localStorage.setItem('pp_lang', lang);
+    }
+
+    langSelect.addEventListener('change', (e) => {
+      applyLanguage(e.target.value);
+    });
+
+    // Načtení uloženého jazyka
+    const savedLang = localStorage.getItem('pp_lang') || 'cs';
+    langSelect.value = savedLang;
+    applyLanguage(savedLang);
+  </script>
+</body>
+</html>
