@@ -12,11 +12,12 @@
       --bg: #0b0d12;
       --surface: #131722;
       --surface-hover: #1a2030;
-      --border: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.09);
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #3b82f6;
       --accent-glow: rgba(59, 130, 246, 0.25);
+      --danger: #ef4444;
       --sidebar-w: 260px;
     }
 
@@ -44,8 +45,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 20px;
-      background: rgba(11, 13, 18, 0.85);
+      padding: 12px 18px;
+      background: rgba(11, 13, 18, 0.88);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
@@ -56,8 +57,15 @@
       align-items: center;
       gap: 12px;
       font-weight: 700;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       letter-spacing: 0.2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
     }
 
     .menu-btn {
@@ -79,11 +87,267 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.9rem;
+      padding: 8px 10px;
+      font-size: 0.88rem;
       font-weight: 600;
       outline: none;
       cursor: pointer;
+    }
+
+    /* Account Button & Avatar (Google / IDOS style) */
+    .login-trigger-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .login-trigger-btn:hover {
+      opacity: 0.9;
+    }
+
+    .avatar-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid rgba(59, 130, 246, 0.55);
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      overflow: hidden;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      box-shadow: 0 0 0 2px rgba(11, 13, 18, 0.9);
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .avatar-btn:hover {
+      transform: scale(1.04);
+      border-color: #60a5fa;
+    }
+
+    .avatar-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Account Popover Dropdown */
+    .account-popover {
+      position: fixed;
+      top: 66px;
+      right: 16px;
+      width: calc(100vw - 32px);
+      max-width: 360px;
+      background: #121622;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      z-index: 60;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .account-popover.open {
+      display: flex;
+    }
+
+    .popover-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .popover-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #fff;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .popover-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .popover-user-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .popover-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .popover-email {
+      font-size: 0.82rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .admin-chip {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.18);
+      color: #60a5fa;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field-group label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    input, textarea {
+      width: 100%;
+      background: #0b0e16;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 68px;
+      resize: vertical;
+    }
+
+    .btn {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      background: #1b2234;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .save-msg {
+      font-size: 0.82rem;
+      color: #4ade80;
+      display: none;
+      text-align: center;
+    }
+
+    /* Login Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(4px);
+      z-index: 70;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      background: #121622;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-top h2 {
+      font-size: 1.15rem;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.45rem;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .divider {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      position: relative;
+      margin: 2px 0;
     }
 
     /* Sidebar */
@@ -131,15 +395,6 @@
       margin-bottom: 16px;
       border-bottom: 1px solid var(--border);
       font-weight: 700;
-    }
-
-    .close-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-size: 1.4rem;
-      cursor: pointer;
-      padding: 4px 8px;
     }
 
     .nav-list {
@@ -233,7 +488,7 @@
       header, main, footer {
         margin-left: var(--sidebar-w);
       }
-      .close-btn {
+      .sidebar-header .close-btn {
         display: none;
       }
     }
@@ -285,7 +540,6 @@
       user-select: all;
     }
 
-    /* Quick Hub Links */
     .hub-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
@@ -350,14 +604,80 @@
       <span>PetrsPlays Official</span>
     </div>
 
-    <select class="lang-select" id="langSelect" aria-label="Language">
-      <option value="cs">CS</option>
-      <option value="sk">SK</option>
-      <option value="en-GB">EN-GB</option>
-      <option value="en-US">EN-US</option>
-      <option value="uk">UA</option>
-    </select>
+    <div class="header-actions">
+      <select class="lang-select" id="langSelect" aria-label="Language">
+        <option value="cs">CS</option>
+        <option value="sk">SK</option>
+        <option value="en-GB">EN-GB</option>
+        <option value="en-US">EN-US</option>
+        <option value="uk">UA</option>
+      </select>
+
+      <!-- Tlačítko Přihlásit se (když uživatel není přihlášen) -->
+      <button class="login-trigger-btn" id="openLoginModal" data-i18n="btn_login">Přihlásit se</button>
+
+      <!-- Kulatá ikona účtu po přihlášení (styl Google / IDOS) -->
+      <button class="avatar-btn" id="avatarBtn" aria-label="Můj účet" title="Můj účet">
+        <span id="avatarInitial">P</span>
+      </button>
+    </div>
   </header>
+
+  <!-- Rozbalovací karta profilu po kliknutí na ikonu účtu -->
+  <div class="account-popover" id="accountPopover">
+    <div class="popover-header">
+      <div class="popover-avatar" id="popoverAvatar">P</div>
+      <div class="popover-user-info">
+        <div class="popover-name" id="popoverDisplayName">Uživatel</div>
+        <div class="popover-email" id="popoverEmail"></div>
+        <span class="admin-chip" id="adminBadge" style="display: none;">Admin</span>
+      </div>
+      <button class="close-btn" id="closePopover" aria-label="Zavřít">&times;</button>
+    </div>
+
+    <div class="field-group">
+      <label for="prof-name" data-i18n="prof_name_label">Přezdívka / Jméno</label>
+      <input type="text" id="prof-name" placeholder="Tvoje přezdívka" />
+    </div>
+
+    <div class="field-group">
+      <label for="prof-discord" data-i18n="prof_discord_label">Discord nick</label>
+      <input type="text" id="prof-discord" placeholder="@uzivatel" />
+    </div>
+
+    <div class="field-group">
+      <label for="prof-roblox" data-i18n="prof_roblox_label">Roblox nick</label>
+      <input type="text" id="prof-roblox" placeholder="RobloxNick" />
+    </div>
+
+    <div class="field-group">
+      <label for="prof-bio" data-i18n="prof_bio_label">O mně (Bio)</label>
+      <textarea id="prof-bio" placeholder="Krátký popis profilu..."></textarea>
+    </div>
+
+    <button class="btn" id="btnSaveProfile" data-i18n="btn_save_profile">Uložit profil</button>
+    <div class="save-msg" id="profileSaveMsg" data-i18n="profile_saved">Profil byl uložen do Firestore.</div>
+
+    <button class="btn btn-danger" id="btnLogout" data-i18n="btn_logout">Odhlásit se</button>
+  </div>
+
+  <!-- Přihlašovací okno -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h2 data-i18n="login_modal_title">Přihlášení k účtu</h2>
+        <button class="close-btn" id="closeLoginModal" aria-label="Zavřít">&times;</button>
+      </div>
+
+      <button class="btn" id="btnLoginGoogle" data-i18n="btn_google">Pokračovat přes Google</button>
+
+      <div class="divider" data-i18n="or_email">nebo e-mailem</div>
+
+      <input type="email" id="loginEmail" placeholder="E-mail" />
+      <input type="password" id="loginPassword" placeholder="Heslo" />
+      <button class="btn btn-secondary" id="btnLoginEmail" data-i18n="btn_email_login">Přihlásit se e-mailem</button>
+    </div>
+  </div>
 
   <!-- Main Content -->
   <main>
@@ -382,15 +702,15 @@
         <ul class="info-list">
           <li class="info-item">
             <span class="info-label" data-i18n="creator_age_label">Věk</span>
-            <span class="info-value">13 let</span>
+            <span class="info-value">14 let</span>
           </li>
           <li class="info-item">
-            <span class="info-label" data-i18n="creator_discord_label">Discord Nick</span>
-            <span class="info-value">@sotouszopavy</span>
+            <span class="info-label" data-i18n="creator_discord_label">Discord nick</span>
+            <span class="info-value">@d3p0.tv</span>
           </li>
           <li class="info-item">
-            <span class="info-label" data-i18n="creator_roblox_label"Roblox Nick</span>
-            <span class="info-value">>@Smatlina52 ( mobil a PC ) Smatlina3 ( PlayStation4 )</span>
+            <span class="info-label" data-i18n="creator_roblox_label">Roblox nick</span>
+            <span class="info-value">PetrsPlaysCZ</span>
           </li>
         </ul>
       </section>
@@ -416,156 +736,316 @@
     <p data-i18n="copyright">&copy; 2026 PetrsPlays Official. Všechna práva vyhrazena.</p>
   </footer>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      GoogleAuthProvider,
+      signInWithPopup,
+      updateProfile,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyALxEUtcJ5fJptAgwP1ba_8BM737b_DG0g",
+      authDomain: "petrsplays-official-github.firebaseapp.com",
+      projectId: "petrsplays-official-github",
+      storageBucket: "petrsplays-official-github.firebasestorage.app",
+      messagingSenderId: "749169120575",
+      appId: "1:749169120575:web:61762b4126034c790a2f8a",
+      measurementId: "G-BRG1B0CJK0"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const ADMIN_EMAIL = "petrsplays@gmail.com";
+
     // Sidebar ovládání
-    const sidebar = document.getElementById('sidebar');
-    const overlay = document.getElementById('overlay');
-    const openBtn = document.getElementById('openSidebar');
-    const closeBtn = document.getElementById('closeSidebar');
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("overlay");
+    document.getElementById("openSidebar").addEventListener("click", () => {
+      sidebar.classList.add("open");
+      overlay.classList.add("open");
+    });
+    const closeSide = () => {
+      sidebar.classList.remove("open");
+      overlay.classList.remove("open");
+    };
+    document.getElementById("closeSidebar").addEventListener("click", closeSide);
+    overlay.addEventListener("click", closeSide);
 
-    function openSidebar() {
-      sidebar.classList.add('open');
-      overlay.classList.add('open');
+    // UI prvky pro účet & modal
+    const openLoginModalBtn = document.getElementById("openLoginModal");
+    const loginModal = document.getElementById("loginModal");
+    const closeLoginModalBtn = document.getElementById("closeLoginModal");
+
+    const avatarBtn = document.getElementById("avatarBtn");
+    const accountPopover = document.getElementById("accountPopover");
+    const closePopoverBtn = document.getElementById("closePopover");
+
+    const popoverAvatar = document.getElementById("popoverAvatar");
+    const popoverDisplayName = document.getElementById("popoverDisplayName");
+    const popoverEmail = document.getElementById("popoverEmail");
+    const adminBadge = document.getElementById("adminBadge");
+
+    const profNameInput = document.getElementById("prof-name");
+    const profDiscordInput = document.getElementById("prof-discord");
+    const profRobloxInput = document.getElementById("prof-roblox");
+    const profBioInput = document.getElementById("prof-bio");
+    const profileSaveMsg = document.getElementById("profileSaveMsg");
+
+    openLoginModalBtn.addEventListener("click", () => loginModal.classList.add("open"));
+    closeLoginModalBtn.addEventListener("click", () => loginModal.classList.remove("open"));
+    loginModal.addEventListener("click", (e) => {
+      if (e.target === loginModal) loginModal.classList.remove("open");
+    });
+
+    avatarBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      accountPopover.classList.toggle("open");
+    });
+    closePopoverBtn.addEventListener("click", () => accountPopover.classList.remove("open"));
+    document.addEventListener("click", (e) => {
+      if (!accountPopover.contains(e.target) && e.target !== avatarBtn) {
+        accountPopover.classList.remove("open");
+      }
+    });
+
+    function renderAvatar(user, customName) {
+      const nameSource = customName || user.displayName || user.email || "U";
+      const initial = nameSource.trim().charAt(0).toUpperCase();
+
+      if (user.photoURL) {
+        avatarBtn.innerHTML = `<img src="${user.photoURL}" alt="Avatar" referrerpolicy="no-referrer" />`;
+        popoverAvatar.innerHTML = `<img src="${user.photoURL}" alt="Avatar" referrerpolicy="no-referrer" />`;
+      } else {
+        avatarBtn.textContent = initial;
+        popoverAvatar.textContent = initial;
+      }
+      popoverDisplayName.textContent = customName || user.displayName || "Uživatel";
+      popoverEmail.textContent = user.email || "";
     }
 
-    function closeSidebar() {
-      sidebar.classList.remove('open');
-      overlay.classList.remove('open');
+    // Načtení profilu z Firestore
+    async function loadUserProfile(user) {
+      try {
+        const userRef = doc(db, "users", user.uid);
+        const snap = await getDoc(userRef);
+        if (snap.exists()) {
+          const data = snap.data();
+          profNameInput.value = data.displayName || user.displayName || "";
+          profDiscordInput.value = data.discord || "";
+          profRobloxInput.value = data.roblox || "";
+          profBioInput.value = data.bio || "";
+          renderAvatar(user, data.displayName || user.displayName);
+        } else {
+          profNameInput.value = user.displayName || "";
+          profDiscordInput.value = "";
+          profRobloxInput.value = "";
+          profBioInput.value = "";
+          renderAvatar(user, user.displayName);
+        }
+      } catch (err) {
+        console.error("Chyba načtení profilu:", err);
+      }
     }
 
-    openBtn.addEventListener('click', openSidebar);
-    closeBtn.addEventListener('click', closeSidebar);
-    overlay.addEventListener('click', closeSidebar);
+    // Sledování přihlášení
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        loginModal.classList.remove("open");
+        openLoginModalBtn.style.display = "none";
+        avatarBtn.style.display = "flex";
+        adminBadge.style.display = user.email === ADMIN_EMAIL ? "inline-block" : "none";
+        await loadUserProfile(user);
+      } else {
+        openLoginModalBtn.style.display = "inline-block";
+        avatarBtn.style.display = "none";
+        accountPopover.classList.remove("open");
+      }
+    });
+
+    // Přihlášení Google
+    document.getElementById("btnLoginGoogle").addEventListener("click", async () => {
+      try {
+        await signInWithPopup(auth, new GoogleAuthProvider());
+      } catch (err) {
+        alert("Chyba přihlášení přes Google: " + err.message);
+      }
+    });
+
+    // Přihlášení E-mail + heslo
+    document.getElementById("btnLoginEmail").addEventListener("click", async () => {
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+      if (!email || !password) return alert("Vyplň e-mail a heslo.");
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+      } catch (err) {
+        alert("Chyba přihlášení: " + err.message);
+      }
+    });
+
+    // Uložení upraveného profilu do Firestore
+    document.getElementById("btnSaveProfile").addEventListener("click", async () => {
+      const user = auth.currentUser;
+      if (!user) return;
+
+      const displayName = profNameInput.value.trim();
+      const discord = profDiscordInput.value.trim();
+      const roblox = profRobloxInput.value.trim();
+      const bio = profBioInput.value.trim();
+
+      try {
+        await setDoc(doc(db, "users", user.uid), {
+          uid: user.uid,
+          email: user.email || "",
+          displayName,
+          discord,
+          roblox,
+          bio,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+
+        if (displayName && displayName !== user.displayName) {
+          await updateProfile(user, { displayName });
+        }
+
+        renderAvatar(user, displayName);
+        profileSaveMsg.style.display = "block";
+        setTimeout(() => {
+          profileSaveMsg.style.display = "none";
+        }, 2500);
+      } catch (err) {
+        alert("Chyba při ukládání profilu: " + err.message);
+      }
+    });
+
+    // Odhlášení
+    document.getElementById("btnLogout").addEventListener("click", async () => {
+      await signOut(auth);
+    });
 
     // Překlady (CS, SK, EN-GB, EN-US, UA)
     const translations = {
       "cs": {
-        nav_home: "Home",
-        nav_projects: "Projekty",
-        nav_team: "Team",
-        nav_work: "Spolupráce",
-        nav_blogs: "Blog",
-        nav_sponsors: "Sponzoři",
-        nav_ads: "Vaše reklamy",
-        hero_badge: "Oficiální web",
-        hero_title: "Vítej na webu PetrsPlays Official",
+        nav_home: "Home", nav_projects: "Projekty", nav_team: "Team", nav_work: "Spolupráce",
+        nav_blogs: "Blog", nav_sponsors: "Sponzoři", nav_ads: "Vaše reklamy",
+        btn_login: "Přihlásit se", login_modal_title: "Přihlášení k účtu",
+        btn_google: "Pokračovat přes Google", or_email: "nebo e-mailem", btn_email_login: "Přihlásit se e-mailem",
+        prof_name_label: "Přezdívka / Jméno", prof_discord_label: "Discord nick",
+        prof_roblox_label: "Roblox nick", prof_bio_label: "O mně (Bio)",
+        btn_save_profile: "Uložit profil", profile_saved: "Profil byl uložen do Firestore.",
+        btn_logout: "Odhlásit se",
+        hero_badge: "Oficiální web", hero_title: "Vítej na webu PetrsPlays Official",
         hero_sub: "Hlavní rozcestník pro všechny sekce, projekty, novinky a informace o tvorbě.",
         about_channel_title: "O kanále",
         about_channel_text: "Kanál PetrsPlays Official je zaměřený na živé streamy, herní i komunitní videa a pohodový chill. Najdeš tu pravidelný obsah, novinky z projektů a prostor pro komunitu.",
-        about_creator_title: "O tvůrci",
-        creator_age_label: "Věk",
-        creator_discord_label: "Discord nick",
-        creator_roblox_label: "Roblox nick",
-        hub_title: "Rychlý rozcestník",
-        hub_desc: "Vyber si sekci, kterou chceš navštívit:",
+        about_creator_title: "O tvůrci", creator_age_label: "Věk",
+        creator_discord_label: "Discord nick", creator_roblox_label: "Roblox nick",
+        hub_title: "Rychlý rozcestník", hub_desc: "Vyber si sekci, kterou chceš navštívit:",
         copyright: "© 2026 PetrsPlays Official. Všechna práva vyhrazena."
       },
       "sk": {
-        nav_home: "Domov",
-        nav_projects: "Projekty",
-        nav_team: "Tím",
-        nav_work: "Spolupráca",
-        nav_blogs: "Blog",
-        nav_sponsors: "Sponzori",
-        nav_ads: "Vaše reklamy",
-        hero_badge: "Oficiálny web",
-        hero_title: "Vitaj na webe PetrsPlays Official",
+        nav_home: "Domov", nav_projects: "Projekty", nav_team: "Tím", nav_work: "Spolupráca",
+        nav_blogs: "Blog", nav_sponsors: "Sponzori", nav_ads: "Vaše reklamy",
+        btn_login: "Prihlásiť sa", login_modal_title: "Prihlásenie k účtu",
+        btn_google: "Pokračovať cez Google", or_email: "alebo e-mailom", btn_email_login: "Prihlásiť sa e-mailom",
+        prof_name_label: "Prezývka / Meno", prof_discord_label: "Discord nick",
+        prof_roblox_label: "Roblox nick", prof_bio_label: "O mne (Bio)",
+        btn_save_profile: "Uložiť profil", profile_saved: "Profil bol uložený do Firestore.",
+        btn_logout: "Odhlásiť sa",
+        hero_badge: "Oficiálny web", hero_title: "Vitaj na webe PetrsPlays Official",
         hero_sub: "Hlavný rázcestník pre všetky sekcie, projekty, novinky a informácie o tvorbe.",
         about_channel_title: "O kanáli",
         about_channel_text: "Kanál PetrsPlays Official je zameraný na živé streamy, herné aj komunitné videá a pohodový chill. Nájdeš tu pravidelný obsah, novinky z projektov a priestor pre komunitu.",
-        about_creator_title: "O tvorcovi",
-        creator_age_label: "Vek",
-        creator_discord_label: "Discord nick",
-        creator_roblox_label: "Roblox nick",
-        hub_title: "Rýchly rázcestník",
-        hub_desc: "Vyber si sekciu, ktorú chceš navštíviť:",
+        about_creator_title: "O tvorcovi", creator_age_label: "Vek",
+        creator_discord_label: "Discord nick", creator_roblox_label: "Roblox nick",
+        hub_title: "Rýchly rázcestník", hub_desc: "Vyber si sekciu, ktorú chceš navštíviť:",
         copyright: "© 2026 PetrsPlays Official. Všetky práva vyhradené."
       },
       "en-GB": {
-        nav_home: "Home",
-        nav_projects: "Projects",
-        nav_team: "Team",
-        nav_work: "Work With Us",
-        nav_blogs: "Blog",
-        nav_sponsors: "Sponsors",
-        nav_ads: "Your Ads",
-        hero_badge: "Official Website",
-        hero_title: "Welcome to PetrsPlays Official",
+        nav_home: "Home", nav_projects: "Projects", nav_team: "Team", nav_work: "Work With Us",
+        nav_blogs: "Blog", nav_sponsors: "Sponsors", nav_ads: "Your Ads",
+        btn_login: "Sign in", login_modal_title: "Account Sign In",
+        btn_google: "Continue with Google", or_email: "or with email", btn_email_login: "Sign in with email",
+        prof_name_label: "Nickname / Name", prof_discord_label: "Discord username",
+        prof_roblox_label: "Roblox username", prof_bio_label: "About me (Bio)",
+        btn_save_profile: "Save Profile", profile_saved: "Profile saved to Firestore.",
+        btn_logout: "Sign out",
+        hero_badge: "Official Website", hero_title: "Welcome to PetrsPlays Official",
         hero_sub: "The central hub for all sections, projects, updates, and creator info.",
         about_channel_title: "About the Channel",
         about_channel_text: "The PetrsPlays Official channel is dedicated to live streams, gaming and community videos, and laid-back chill sessions. Expect regular content, project news, and a welcoming community space.",
-        about_creator_title: "About the Creator",
-        creator_age_label: "Age",
-        creator_discord_label: "Discord username",
-        creator_roblox_label: "Roblox username",
-        hub_title: "Quick Navigation",
-        hub_desc: "Choose a section you would like to visit:",
+        about_creator_title: "About the Creator", creator_age_label: "Age",
+        creator_discord_label: "Discord username", creator_roblox_label: "Roblox username",
+        hub_title: "Quick Navigation", hub_desc: "Choose a section you would like to visit:",
         copyright: "© 2026 PetrsPlays Official. All rights reserved."
       },
       "en-US": {
-        nav_home: "Home",
-        nav_projects: "Projects",
-        nav_team: "Team",
-        nav_work: "Work With Us",
-        nav_blogs: "Blog",
-        nav_sponsors: "Sponsors",
-        nav_ads: "Your Ads",
-        hero_badge: "Official Site",
-        hero_title: "Welcome to PetrsPlays Official",
+        nav_home: "Home", nav_projects: "Projects", nav_team: "Team", nav_work: "Work With Us",
+        nav_blogs: "Blog", nav_sponsors: "Sponsors", nav_ads: "Your Ads",
+        btn_login: "Sign in", login_modal_title: "Account Sign In",
+        btn_google: "Continue with Google", or_email: "or with email", btn_email_login: "Sign in with email",
+        prof_name_label: "Nickname / Name", prof_discord_label: "Discord handle",
+        prof_roblox_label: "Roblox username", prof_bio_label: "About me (Bio)",
+        btn_save_profile: "Save Profile", profile_saved: "Profile saved to Firestore.",
+        btn_logout: "Sign out",
+        hero_badge: "Official Site", hero_title: "Welcome to PetrsPlays Official",
         hero_sub: "The main hub for all sections, projects, news, and creator details.",
         about_channel_title: "About the Channel",
         about_channel_text: "The PetrsPlays Official channel is all about livestreams, gaming and community videos, and chill vibes. You'll find regular uploads, project updates, and a space to hang out with the community.",
-        about_creator_title: "About the Creator",
-        creator_age_label: "Age",
-        creator_discord_label: "Discord handle",
-        creator_roblox_label: "Roblox username",
-        hub_title: "Quick Hub",
-        hub_desc: "Pick a section you want to check out:",
+        about_creator_title: "About the Creator", creator_age_label: "Age",
+        creator_discord_label: "Discord handle", creator_roblox_label: "Roblox username",
+        hub_title: "Quick Hub", hub_desc: "Pick a section you want to check out:",
         copyright: "© 2026 PetrsPlays Official. All rights reserved."
       },
       "uk": {
-        nav_home: "Головна",
-        nav_projects: "Проєкти",
-        nav_team: "Команда",
-        nav_work: "Співпраця",
-        nav_blogs: "Блог",
-        nav_sponsors: "Спонсори",
-        nav_ads: "Ваша реклама",
-        hero_badge: "Офіційний сайт",
-        hero_title: "Ласкаво просимо на PetrsPlays Official",
+        nav_home: "Головна", nav_projects: "Проєкти", nav_team: "Команда", nav_work: "Співпраця",
+        nav_blogs: "Блог", nav_sponsors: "Спонсори", nav_ads: "Ваша реклама",
+        btn_login: "Увійти", login_modal_title: "Вхід в акаунт",
+        btn_google: "Продовжити через Google", or_email: "або електронною поштою", btn_email_login: "Увійти через пошту",
+        prof_name_label: "Нікнейм / Ім'я", prof_discord_label: "Нік у Discord",
+        prof_roblox_label: "Нік у Roblox", prof_bio_label: "Про мене (Bio)",
+        btn_save_profile: "Зберегти профіль", profile_saved: "Профіль збережено у Firestore.",
+        btn_logout: "Вийти",
+        hero_badge: "Офіційний сайт", hero_title: "Ласкаво просимо на PetrsPlays Official",
         hero_sub: "Головний навігатор по всіх розділах, проєктах, новинах та інформації про автора.",
         about_channel_title: "Про канал",
         about_channel_text: "Канал PetrsPlays Official присвячений прямим трансляціям, ігровим та ком'юніті-відео, а також приємному чілу. Тут ти знайдеш регулярний контент, новини проєктів та простір для спільноти.",
-        about_creator_title: "Про автора",
-        creator_age_label: "Вік",
-        creator_discord_label: "Нік у Discord",
-        creator_roblox_label: "Нік у Roblox",
-        hub_title: "Швидкий перехід",
-        hub_desc: "Обери розділ, який хочеш відвідати:",
+        about_creator_title: "Про автора", creator_age_label: "Вік",
+        creator_discord_label: "Нік у Discord", creator_roblox_label: "Нік у Roblox",
+        hub_title: "Швидкий перехід", hub_desc: "Обери розділ, який хочеш відвідати:",
         copyright: "© 2026 PetrsPlays Official. Усі права захищено."
       }
     };
 
-    const langSelect = document.getElementById('langSelect');
-
+    const langSelect = document.getElementById("langSelect");
     function applyLanguage(lang) {
       const dict = translations[lang] || translations["cs"];
       document.documentElement.lang = lang;
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (dict[key]) {
-          el.textContent = dict[key];
-        }
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
       });
-      localStorage.setItem('pp_lang', lang);
+      localStorage.setItem("pp_lang", lang);
     }
 
-    langSelect.addEventListener('change', (e) => {
-      applyLanguage(e.target.value);
-    });
-
-    // Načtení uloženého jazyka
-    const savedLang = localStorage.getItem('pp_lang') || 'cs';
+    langSelect.addEventListener("change", (e) => applyLanguage(e.target.value));
+    const savedLang = localStorage.getItem("pp_lang") || "cs";
     langSelect.value = savedLang;
     applyLanguage(savedLang);
   </script>
