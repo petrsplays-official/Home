@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PetrsPlays Official – oficiální web kanálu." />
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🎮%3C/text%3E%3C/svg%3E" />
   <title>PetrsPlays Official — Home</title>
   <meta property="og:title" content="PetrsPlays Official" />
   <meta property="og:description" content="Oficiální rozcestník kanálu PetrsPlays Official – streamy, videa, chill a projekty." />
@@ -380,11 +383,14 @@
       display: flex;
       flex-direction: column;
       transform: translateX(-100%);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      visibility: hidden;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s 0.28s;
     }
 
     aside.sidebar.open {
       transform: translateX(0);
+      visibility: visible;
+      transition-delay: 0s;
     }
 
     .sidebar-header {
@@ -416,6 +422,19 @@
       transition: all 0.2s ease;
     }
 
+    .nav-link {
+      border: 1px solid transparent;
+    }
+
+    :focus-visible {
+      outline: 2px solid #60a5fa;
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; scroll-behavior: auto !important; }
+    }
+
     .nav-link:hover {
       background: var(--surface-hover);
       color: var(--text);
@@ -429,7 +448,6 @@
 
     /* Main Content */
     main {
-      width: 100%;
       max-width: 920px;
       margin: 0 auto;
       padding: 28px 18px 48px;
@@ -578,7 +596,7 @@
 <body>
 
   <!-- Mobile Sidebar Overlay -->
-  <div class="sidebar-overlay" id="overlay"></div>
+  <div class="sidebar-overlay" aria-hidden="true" id="overlay"></div>
 
   <!-- Sidebar Navigation -->
   <aside class="sidebar" id="sidebar">
@@ -587,7 +605,7 @@
       <button class="close-btn" id="closeSidebar" aria-label="Zavřít menu">&times;</button>
     </div>
     <ul class="nav-list">
-      <li><a class="nav-link active" href="https://petrsplays-official.github.io/Home/" data-i18n="nav_home">Home</a></li>
+      <li><a class="nav-link active" aria-current="page" href="https://petrsplays-official.github.io/Home/" data-i18n="nav_home">Home</a></li>
       <li><a class="nav-link" href="https://petrsplays-official.github.io/Projekty/" data-i18n="nav_projects">Projekty</a></li>
       <li><a class="nav-link" href="https://petrsplays-official.github.io/Team/" data-i18n="nav_team">Team</a></li>
       <li><a class="nav-link" href="https://petrsplays-official.github.io/work_with_us/" data-i18n="nav_work">Spolupráce</a></li>
@@ -613,17 +631,13 @@
         <option value="uk">UA</option>
       </select>
 
-      <!-- Tlačítko Přihlásit se (když uživatel není přihlášen) -->
       <button class="login-trigger-btn" id="openLoginModal" data-i18n="btn_login">Přihlásit se</button>
 
-      <!-- Kulatá ikona účtu po přihlášení (styl Google / IDOS) -->
-      <button class="avatar-btn" id="avatarBtn" aria-label="Můj účet" title="Můj účet">
-        <span id="avatarInitial">P</span>
-      </button>
+      <button class="avatar-btn" id="avatarBtn" aria-label="Můj účet" title="Můj účet">P</button>
     </div>
   </header>
 
-  <!-- Rozbalovací karta profilu po kliknutí na ikonu účtu -->
+  <!-- Rozbalovací karta profilu -->
   <div class="account-popover" id="accountPopover">
     <div class="popover-header">
       <div class="popover-avatar" id="popoverAvatar">P</div>
@@ -663,7 +677,7 @@
 
   <!-- Přihlašovací okno -->
   <div class="modal-backdrop" id="loginModal">
-    <div class="modal-card">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="Přihlášení">
       <div class="modal-top">
         <h2 data-i18n="login_modal_title">Přihlášení k účtu</h2>
         <button class="close-btn" id="closeLoginModal" aria-label="Zavřít">&times;</button>
@@ -673,8 +687,8 @@
 
       <div class="divider" data-i18n="or_email">nebo e-mailem</div>
 
-      <input type="email" id="loginEmail" placeholder="E-mail" />
-      <input type="password" id="loginPassword" placeholder="Heslo" />
+      <input type="email" id="loginEmail" placeholder="E-mail" aria-label="E-mail" autocomplete="email" />
+      <input type="password" id="loginPassword" placeholder="Heslo" aria-label="Heslo" autocomplete="current-password" />
       <button class="btn btn-secondary" id="btnLoginEmail" data-i18n="btn_email_login">Přihlásit se e-mailem</button>
     </div>
   </div>
@@ -688,7 +702,6 @@
     </section>
 
     <div class="grid">
-      <!-- O kanále -->
       <section class="card">
         <h2 data-i18n="about_channel_title">O kanále</h2>
         <p data-i18n="about_channel_text">
@@ -696,13 +709,12 @@
         </p>
       </section>
 
-      <!-- O tvůrci -->
       <section class="card">
         <h2 data-i18n="about_creator_title">O tvůrci</h2>
         <ul class="info-list">
           <li class="info-item">
             <span class="info-label" data-i18n="creator_age_label">Věk</span>
-            <span class="info-value">14 let</span>
+            <span class="info-value" data-i18n="creator_age_value">14 let</span>
           </li>
           <li class="info-item">
             <span class="info-label" data-i18n="creator_discord_label">Discord nick</span>
@@ -716,7 +728,6 @@
       </section>
     </div>
 
-    <!-- Rychlý rozcestník -->
     <section class="card">
       <h2 data-i18n="hub_title">Rychlý rozcestník</h2>
       <p data-i18n="hub_desc">Vyber si sekci, kterou chceš navštívit:</p>
@@ -731,14 +742,13 @@
     </section>
   </main>
 
-  <!-- Footer / Copyright -->
   <footer>
     <p data-i18n="copyright">&copy; 2026 PetrsPlays Official. Všechna práva vyhrazena.</p>
   </footer>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+    import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
     import {
       getAuth,
       onAuthStateChanged,
@@ -767,13 +777,12 @@
     };
 
     const app = initializeApp(firebaseConfig);
-    const analytics = getAnalytics(app);
+    isSupported().then((ok) => { if (ok) getAnalytics(app); }).catch(() => {});
     const auth = getAuth(app);
     const db = getFirestore(app);
 
     const ADMIN_EMAIL = "petrsplays@gmail.com";
 
-    // Sidebar ovládání
     const sidebar = document.getElementById("sidebar");
     const overlay = document.getElementById("overlay");
     document.getElementById("openSidebar").addEventListener("click", () => {
@@ -787,7 +796,6 @@
     document.getElementById("closeSidebar").addEventListener("click", closeSide);
     overlay.addEventListener("click", closeSide);
 
-    // UI prvky pro účet & modal
     const openLoginModalBtn = document.getElementById("openLoginModal");
     const loginModal = document.getElementById("loginModal");
     const closeLoginModalBtn = document.getElementById("closeLoginModal");
@@ -824,22 +832,25 @@
       }
     });
 
+    function setAvatarContent(el, photoURL, fallback) {
+      el.textContent = "";
+      if (photoURL && /^https:\/\//i.test(photoURL)) {
+        const img = document.createElement("img");
+        img.src = photoURL; img.alt = "Avatar"; img.referrerPolicy = "no-referrer";
+        el.appendChild(img);
+      } else { el.textContent = fallback; }
+    }
+
     function renderAvatar(user, customName) {
       const nameSource = customName || user.displayName || user.email || "U";
       const initial = nameSource.trim().charAt(0).toUpperCase();
 
-      if (user.photoURL) {
-        avatarBtn.innerHTML = `<img src="${user.photoURL}" alt="Avatar" referrerpolicy="no-referrer" />`;
-        popoverAvatar.innerHTML = `<img src="${user.photoURL}" alt="Avatar" referrerpolicy="no-referrer" />`;
-      } else {
-        avatarBtn.textContent = initial;
-        popoverAvatar.textContent = initial;
-      }
+      setAvatarContent(avatarBtn, user.photoURL, initial);
+      setAvatarContent(popoverAvatar, user.photoURL, initial);
       popoverDisplayName.textContent = customName || user.displayName || "Uživatel";
       popoverEmail.textContent = user.email || "";
     }
 
-    // Načtení profilu z Firestore
     async function loadUserProfile(user) {
       try {
         const userRef = doc(db, "users", user.uid);
@@ -863,7 +874,6 @@
       }
     }
 
-    // Sledování přihlášení
     onAuthStateChanged(auth, async (user) => {
       if (user) {
         loginModal.classList.remove("open");
@@ -874,20 +884,19 @@
       } else {
         openLoginModalBtn.style.display = "inline-block";
         avatarBtn.style.display = "none";
+        ["prof-name", "prof-discord", "prof-roblox", "prof-bio"].forEach((id) => (document.getElementById(id).value = ""));
         accountPopover.classList.remove("open");
       }
     });
 
-    // Přihlášení Google
     document.getElementById("btnLoginGoogle").addEventListener("click", async () => {
       try {
         await signInWithPopup(auth, new GoogleAuthProvider());
       } catch (err) {
-        alert("Chyba přihlášení přes Google: " + err.message);
+        if (err.code !== "auth/popup-closed-by-user" && err.code !== "auth/cancelled-popup-request") alert("Chyba přihlášení přes Google: " + authMsg(err));
       }
     });
 
-    // Přihlášení E-mail + heslo
     document.getElementById("btnLoginEmail").addEventListener("click", async () => {
       const email = document.getElementById("loginEmail").value.trim();
       const password = document.getElementById("loginPassword").value;
@@ -895,11 +904,10 @@
       try {
         await signInWithEmailAndPassword(auth, email, password);
       } catch (err) {
-        alert("Chyba přihlášení: " + err.message);
+        alert("Chyba přihlášení: " + authMsg(err));
       }
     });
 
-    // Uložení upraveného profilu do Firestore
     document.getElementById("btnSaveProfile").addEventListener("click", async () => {
       const user = auth.currentUser;
       if (!user) return;
@@ -934,12 +942,32 @@
       }
     });
 
-    // Odhlášení
     document.getElementById("btnLogout").addEventListener("click", async () => {
       await signOut(auth);
     });
 
-    // Překlady (CS, SK, EN-GB, EN-US, UA)
+    function authMsg(e) {
+      const m = {
+        "auth/invalid-credential": "Nesprávný e-mail nebo heslo.",
+        "auth/invalid-email": "Neplatný e-mail.",
+        "auth/too-many-requests": "Příliš mnoho pokusů, zkus to později.",
+        "auth/network-request-failed": "Chyba sítě, zkontroluj připojení."
+      };
+      return m[e.code] || e.message;
+    }
+    ["loginEmail", "loginPassword"].forEach((id) =>
+      document.getElementById(id).addEventListener("keydown", (e) => {
+        if (e.key === "Enter") document.getElementById("btnLoginEmail").click();
+      })
+    );
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      loginModal.classList.remove("open");
+      accountPopover.classList.remove("open");
+      document.getElementById("detailModal")?.classList.remove("open");
+      closeSide();
+    });
+
     const translations = {
       "cs": {
         nav_home: "Home", nav_projects: "Projekty", nav_team: "Team", nav_work: "Spolupráce",
@@ -954,7 +982,7 @@
         hero_sub: "Hlavní rozcestník pro všechny sekce, projekty, novinky a informace o tvorbě.",
         about_channel_title: "O kanále",
         about_channel_text: "Kanál PetrsPlays Official je zaměřený na živé streamy, herní i komunitní videa a pohodový chill. Najdeš tu pravidelný obsah, novinky z projektů a prostor pro komunitu.",
-        about_creator_title: "O tvůrci", creator_age_label: "Věk",
+        about_creator_title: "O tvůrci", creator_age_label: "Věk", creator_age_value: "14 let",
         creator_discord_label: "Discord nick", creator_roblox_label: "Roblox nick",
         hub_title: "Rychlý rozcestník", hub_desc: "Vyber si sekci, kterou chceš navštívit:",
         copyright: "© 2026 PetrsPlays Official. Všechna práva vyhrazena."
@@ -972,7 +1000,7 @@
         hero_sub: "Hlavný rázcestník pre všetky sekcie, projekty, novinky a informácie o tvorbe.",
         about_channel_title: "O kanáli",
         about_channel_text: "Kanál PetrsPlays Official je zameraný na živé streamy, herné aj komunitné videá a pohodový chill. Nájdeš tu pravidelný obsah, novinky z projektov a priestor pre komunitu.",
-        about_creator_title: "O tvorcovi", creator_age_label: "Vek",
+        about_creator_title: "O tvorcovi", creator_age_label: "Vek", creator_age_value: "14 rokov",
         creator_discord_label: "Discord nick", creator_roblox_label: "Roblox nick",
         hub_title: "Rýchly rázcestník", hub_desc: "Vyber si sekciu, ktorú chceš navštíviť:",
         copyright: "© 2026 PetrsPlays Official. Všetky práva vyhradené."
@@ -990,7 +1018,7 @@
         hero_sub: "The central hub for all sections, projects, updates, and creator info.",
         about_channel_title: "About the Channel",
         about_channel_text: "The PetrsPlays Official channel is dedicated to live streams, gaming and community videos, and laid-back chill sessions. Expect regular content, project news, and a welcoming community space.",
-        about_creator_title: "About the Creator", creator_age_label: "Age",
+        about_creator_title: "About the Creator", creator_age_label: "Age", creator_age_value: "14 years old",
         creator_discord_label: "Discord username", creator_roblox_label: "Roblox username",
         hub_title: "Quick Navigation", hub_desc: "Choose a section you would like to visit:",
         copyright: "© 2026 PetrsPlays Official. All rights reserved."
@@ -1008,7 +1036,7 @@
         hero_sub: "The main hub for all sections, projects, news, and creator details.",
         about_channel_title: "About the Channel",
         about_channel_text: "The PetrsPlays Official channel is all about livestreams, gaming and community videos, and chill vibes. You'll find regular uploads, project updates, and a space to hang out with the community.",
-        about_creator_title: "About the Creator", creator_age_label: "Age",
+        about_creator_title: "About the Creator", creator_age_label: "Age", creator_age_value: "14 years old",
         creator_discord_label: "Discord handle", creator_roblox_label: "Roblox username",
         hub_title: "Quick Hub", hub_desc: "Pick a section you want to check out:",
         copyright: "© 2026 PetrsPlays Official. All rights reserved."
@@ -1026,7 +1054,7 @@
         hero_sub: "Головний навігатор по всіх розділах, проєктах, новинах та інформації про автора.",
         about_channel_title: "Про канал",
         about_channel_text: "Канал PetrsPlays Official присвячений прямим трансляціям, ігровим та ком'юніті-відео, а також приємному чілу. Тут ти знайдеш регулярний контент, новини проєктів та простір для спільноти.",
-        about_creator_title: "Про автора", creator_age_label: "Вік",
+        about_creator_title: "Про автора", creator_age_label: "Вік", creator_age_value: "14 років",
         creator_discord_label: "Нік у Discord", creator_roblox_label: "Нік у Roblox",
         hub_title: "Швидкий перехід", hub_desc: "Обери розділ, який хочеш відвідати:",
         copyright: "© 2026 PetrsPlays Official. Усі права захищено."
@@ -1041,11 +1069,13 @@
         const key = el.getAttribute("data-i18n");
         if (dict[key]) el.textContent = dict[key];
       });
-      localStorage.setItem("pp_lang", lang);
+      try { localStorage.setItem("pp_lang", lang); } catch (e) {}
     }
 
     langSelect.addEventListener("change", (e) => applyLanguage(e.target.value));
-    const savedLang = localStorage.getItem("pp_lang") || "cs";
+    let savedLang = "cs";
+    try { savedLang = localStorage.getItem("pp_lang") || "cs"; } catch (e) {}
+    if (!translations[savedLang]) savedLang = "cs";
     langSelect.value = savedLang;
     applyLanguage(savedLang);
   </script>
